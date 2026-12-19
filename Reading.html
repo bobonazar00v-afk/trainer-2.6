@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>IELTS MOCK</title>
+<title>IELTS MOCK — Reading 16</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -58,6 +58,10 @@ body { font-family: Arial, sans-serif; background: #fff; line-height: 1.5; font-
 /* ===== HEADER ===== */
 .header { background:#fff; padding:0 20px; border-bottom:1px solid #e0e0e0; display:none; justify-content:space-between; align-items:center; position:fixed; top:0; left:0; right:0; z-index:100; height:70px; }
 .header-logo img { width:130px; height:56px; object-fit:contain; }
+.timer-container { display:flex; align-items:center; gap:8px; }
+.timer-icon { width:22px; height:22px; fill:currentColor; color:#333; flex-shrink:0; }
+body.dark .timer-icon { color:#e0e0e0; }
+.timer-container:has(.timer-warning) .timer-icon { color:#e53e3e; }
 .timer-display { font-size:16px; font-weight:600; color:#333; }
 .timer-warning { color:#e53e3e !important; }
 .header-right { display:flex; align-items:center; gap:12px; }
@@ -686,6 +690,252 @@ body.dark .drag-item.selected { background:#1f3a5a; }
 .note-delete, .notes-icon-btn { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease-out; }
 .notes-icon-btn:active, .note-delete:active { transform: scale(0.94); }
 
+
+/* ===== question styles ported from Reading 16 ===== */
+.q-group {
+            margin-bottom: 34px;
+        }
+.q-group-header {
+            font-weight: 700;
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+.q-instruction {
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+.q-instruction p {
+            margin-bottom: 4px;
+        }
+.q-item {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+.summary-title {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+.notes-block {
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+.notes-block .summary-title {
+            margin-bottom: 16px;
+        }
+.notes-block p {
+            margin-bottom: 12px;
+        }
+.notes-block ul {
+            list-style: disc;
+            padding-left: 28px;
+            margin-bottom: 8px;
+        }
+.notes-block li {
+            margin-bottom: 14px;
+        }
+.q-item.mcq-item {
+            display: block;
+            margin-bottom: 18px;
+        }
+.q-item.mcq-item > p {
+            margin-bottom: 10px;
+        }
+.matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 15px;
+        }
+.matching-table th {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+.matching-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            vertical-align: middle;
+        }
+.matching-table .statement {
+            text-align: left;
+            width: 46%;
+        }
+.matching-table td:not(.statement) {
+            text-align: center;
+            min-width: 34px;
+        }
+.matching-table th:not(:first-child) {
+            min-width: 34px;
+        }
+.matching-table .table-radio {
+            margin: 0;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+.matching-table td:not(.statement):has(input:checked) {
+            background-color: #e3f2fd;
+        }
+.matching-table input[type="radio"]:checked {
+            accent-color: #007bff;
+        }
+.match-list-table {
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            border: 1px solid #333;
+        }
+.match-list-table th {
+            border-bottom: 1px solid #333;
+            padding: 8px 16px;
+            font-weight: 700;
+            text-align: left;
+            font-size: 15px;
+        }
+.match-list-table td {
+            border-bottom: 1px solid #ccc;
+            border-right: 1px solid #333;
+            padding: 8px 16px;
+            font-size: 15px;
+        }
+.match-list-table td:first-child {
+            font-weight: 700;
+            text-align: center;
+            width: 30px;
+        }
+.match-list-table tr:last-child td {
+            border-bottom: none;
+        }
+.q-item.flash,
+        .tf-question.flash,
+        .matching-table tr.flash td,
+        .q-group.flash {
+            animation: flash 1s ease-out;
+        }
+body.dark .matching-table td,
+        body.dark .match-list-table td,
+        body.dark .match-list-table th {
+            border-color: #4b5057;
+        }
+body.dark .matching-table td:not(.statement):has(input:checked) {
+            background-color: #1e3a5f;
+        }
+.matching-table th {
+            background-color: #3b82f6 !important;
+            color: #fff !important;
+            padding: 16px 10px !important;
+            font-size: 16px;
+            border: 1px solid #dcdcdc !important;
+        }
+.matching-table td {
+            border: 1px solid #dcdcdc !important;
+        }
+.matching-table .statement {
+            padding: 14px 16px !important;
+            font-size: 16px;
+        }
+.matching-table td:not(.statement) {
+            padding: 0 !important;
+            height: 56px;
+            position: relative;
+            transition: background-color 0.15s ease;
+        }
+.matching-table td:not(.statement) label {
+            position: absolute;
+            inset: 0;
+            display: block;
+            cursor: pointer;
+        }
+.matching-table .table-radio {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            pointer-events: none;
+        }
+.matching-table td:not(.statement):hover { background-color: #f0f8ff; }
+.matching-table td:not(.statement):has(input:checked) { background-color: #e3f2fd; }
+body.dark .matching-table td:not(.statement):hover { background-color: #2c3440; }
+body.dark .matching-table td:not(.statement):has(input:checked) { background-color: #1e3a5f; }
+.summary-box,
+        .notes-block {
+            border: none !important;
+            background: none !important;
+            padding: 0 !important;
+            margin: 6px 0 24px;
+            line-height: 2.2;
+            font-size: 16px;
+        }
+.summary-box .summary-title,
+        .notes-block .summary-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 10px 0 26px;
+        }
+.notes-block .notes-heading {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 30px 0 14px;
+        }
+.notes-block .summary-title + .notes-heading { margin-top: 0; }
+.notes-block ul {
+            list-style: disc;
+            padding-left: 36px;
+            margin-bottom: 10px;
+        }
+.notes-block li { margin-bottom: 18px; line-height: 2.2; }
+.summary-box .answer-input:not([style*="width:70px"]),
+        .notes-block .answer-input {
+            width: 220px !important;
+            height: 32px;
+            border: 1px solid #8f8f8f;
+            border-radius: 4px;
+            margin: 0 6px;
+            text-align: center;
+            font-weight: 600;
+        }
+.summary-box .answer-input::placeholder,
+        .notes-block .answer-input::placeholder {
+            color: #333;
+            font-weight: 700;
+            text-align: center;
+        }
+body.dark .summary-box .answer-input::placeholder,
+        body.dark .notes-block .answer-input::placeholder { color: #cfd3da; }
+.notes-table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+.notes-table th, .notes-table td { border: 1px solid #c8ccd2; padding: 8px 10px; text-align: left; vertical-align: middle; }
+.notes-table th { background: #f3f4f6; font-weight: 600; }
+body.dark .notes-table th, body.dark .notes-table td { border-color: #4b5563; }
+body.dark .notes-table th { background: #2a313c; }
+
+/* ===== multiple choice: boxed clickable rows, clear selected state (light + dark) ===== */
+.multi-choice-option { display:block; width:100%; padding:0 !important; margin:0 0 8px; background:transparent !important; border:none !important; }
+.multi-choice-option label { display:flex; align-items:center; gap:10px; width:100%; padding:10px 14px; background:#fff; border:1.5px solid #dcdcdc; border-radius:6px; cursor:pointer; transition:background .15s, border-color .15s; }
+.multi-choice-option label:hover { background:#eef5fd; border-color:#9cc0f0; }
+.multi-choice-option label:has(input:checked) { background:#cfe3f6; border-color:#2563eb; font-weight:600; }
+.multi-choice-option input[type="radio"], .multi-choice-option input[type="checkbox"] { flex-shrink:0; transform:scale(1.2); accent-color:#2563eb; }
+body.dark .multi-choice-option label { background:#1e1e1e; border-color:#4a4a4a; color:#e0e0e0; }
+body.dark .multi-choice-option label:hover { background:#2a2a2a; border-color:#6b7280; }
+body.dark .multi-choice-option label:has(input:checked) { background:#2d4a2d; border-color:#5cb85c; color:#b7f0b7; }
+body.dark .multi-choice-option input[type="radio"], body.dark .multi-choice-option input[type="checkbox"] { accent-color:#5cb85c; }
+
+/* ===== matching table: clear selected state ===== */
+.matching-table td:not(.statement):has(input:checked) { background:#cfe3f6 !important; box-shadow: inset 0 0 0 2px #2563eb; }
+.matching-table td:not(.statement):has(input:checked)::after { content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:#1d4ed8; pointer-events:none; }
+.matching-table td:not(.statement):hover { background:#eef5fd; }
+body.dark .matching-table td { border-color:#4a4a4a !important; }
+body.dark .matching-table td.statement { color:#e0e0e0; }
+body.dark .matching-table td:not(.statement):hover { background:#2a2a2a; }
+body.dark .matching-table td:not(.statement):has(input:checked) { background:#2d4a2d !important; box-shadow: inset 0 0 0 2px #5cb85c; }
+body.dark .matching-table td:not(.statement):has(input:checked)::after { color:#b7f0b7; }
+.matching-table td:not(.statement) { position:relative; }
+.matching-table td:not(.statement) label { position:absolute; inset:0; display:block; cursor:pointer; padding:0; border:none; background:none; }
+.matching-table .table-radio { position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -759,6 +1009,7 @@ body.dark .drag-item.selected { background:#1f3a5a; }
     <img src="logo.png" alt="Logo" onerror="this.style.display='none'"/>
   </div>
   <div class="timer-container">
+    <svg class="timer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
     <span class="timer-display" id="timer-display">60m remaining</span>
   </div>
   <div class="header-right">
@@ -772,50 +1023,51 @@ body.dark .drag-item.selected { background:#1f3a5a; }
 <!-- MAIN -->
 <div class="main-container" id="main-container">
   <div id="part-header-bar" class="part-header-bar">
-    <strong>Part 1</strong> — Read the text and answer questions 1–13. (Georgia O’Keeffe)
+    <strong>Part 1</strong> — Read the text and answer questions 1–13. (The History of London's Coffeehouses)
   </div>
   <div class="panels-container">
 
     <!-- PASSAGE PANEL -->
     <div class="passage-panel" id="passage-panel">
 
-    <!-- PASSAGE 1 -->
-<div id="passage-text-1" class="reading-passage">
-<h4>Georgia O’Keeffe</h4>
-<p>For seven decades, Georgia O'Keeffe (1887-1986) was a major figure in American art. Remarkably, she remained independent from shifting art trends and her work stayed true to her own vision, which was based on finding the essential, abstract forms in nature. With exceptionally keen powers of observation and great finesse with a paintbrush, she recorded subtle nuances of colour, shape, and light that enlivened her paintings and attracted a wide audience.</p>
-<p>Born in 1887 near Sun Prairie, Wisconsin to cattle breeders Francis and Ida O'Keeffe, Georgia was raised on their farm along with her six siblings. By the time she graduated from high school in 1905, she had determined to make her way as an artist. She studied the techniques of traditional painting at the Art Institute of Chicago school (1905) and the Art Students League of New York (1907-8). After attending university and then training college, she became an art teacher and taught in elementary schools, high schools, and colleges in Virginia, Texas, and South Carolina from 1911 to 1918.</p>
-<p>During this period, O'Keeffe began to experiment with creating abstract compositions in charcoal, and produced a series of innovative drawings that led her art in a new direction. She sent some of these drawings to a friend in New York, who showed them to art collector and photographer Alfred Stieglitz in January 1916. Stieglitz was impressed, and exhibited the drawings later that year at his gallery on Fifth Avenue, New York City, where the works of many avant-garde artists and photographers were introduced to the American public.</p>
-<p>With Stieglitz's encouragement and promise of financial support, O'Keeffe arrived in New York in June 1918 to begin a career as an artist. For the next three decades, Stieglitz vigorously promoted her work in twenty-two solo exhibitions and numerous group installations. The two were married in 1924. The ups and downs of their personal and professional relationship were recorded in Stieglitz's celebrated black-and-white portraits of O'Keeffe, taken over the course of twenty years (1917-37).</p>
-<p>By the mid-1920s, O'Keeffe was recognized as one of America's most important and successful artists, widely known for the architectural pictures that dramatically depict the soaring skyscrapers of New York. But most often, she painted botanical subjects, inspired by annual trips to the Stieglitz family summer home. In her magnified images depicting flowers, begun in 1924, O'Keeffe brings the viewer right into the picture.</p>
-<p>Enlarging the tiniest details to fill an entire metre-wide canvas emphasized their shapes and lines and made them appear abstract. Such daring compositions helped establish O'Keeffe's reputation as an innovative modernist.</p>
-<p>In 1929, O'Keeffe made her first extended trip to the state of New Mexico. It was a visit that had a lasting impact on her life, and an immediate effect on her work. Over the next two decades she made almost annual trips to New Mexico, staying up to six months there, painting in relative solitude, then returning to New York each winter to exhibit the new work at Stieglitz's gallery. This pattern continued until she moved permanently to New Mexico in 1949.</p>
-<p>There, O'Keeffe found new inspiration: at first, it was the numerous sun-bleached bones she came across in the state's rugged terrain that sparked her imagination. Two of her earliest and most celebrated Southwestern paintings exquisitely reproduce a cow skull's weathered surfaces, jagged edges, and irregular openings. Later, she also explored another variation on this theme in her large series of Pelvis pictures, which focused on the contrasts between convex and concave surfaces, and solid and open spaces.</p>
-<p>However, it was the region's spectacular landscape, with its unusual geological formations, vivid colours, clarity of light, and exotic vegetation, that held the artist's imagination for more than four decades. Often, she painted the rocks, cliffs, and mountains in striking close-up, just as she had done with her botanical subjects.</p>
-<p>O'Keeffe eventually owned two homes in New Mexico - the first, her summer retreat at Ghost Ranch, was nestled beneath 200-metre cliffs, while the second, used as her winter residence, was in the small town of Abiquiú. While both locales provided a wealth of imagery for her paintings, one feature of the Abiquiú house - the large walled patio with its black door - was particularly inspirational. In more than thirty pictures between 1946 and 1960, she reinvented the patio into an abstract arrangement of geometric shapes.</p>
-<p>From the 1950s into the 1970s, O'Keeffe travelled widely, making trips to Asia, the Middle East, and Europe. Flying in planes inspired her last two major series - aerial views of rivers and expansive paintings of the sky viewed from just above clouds. In both series, O'Keeffe increased the size of her canvases, sometimes to mural proportions, reflecting perhaps her newly expanded view of the world. When in 1965 she successfully translated one of her cloud motifs to a monumental canvas measuring 6 metres in length (with the help of assistants), it was an enormous challenge and a special feat for an artist nearing eighty years of age.</p>
-<p>The last two decades of the artist's life were relatively unproductive as ill health and blindness hindered her ability to work. O'Keeffe died in 1986 at the age of ninety-eight, but her rich legacy of some 900 paintings has continued to attract subsequent generations of artists and art lovers who derive inspiration from these very American images.</p>
+    <div id="passage-text-1" class="reading-passage">
+<h4>The History of London's Coffeehouses</h4>
+<p>London’s coffeehouses were establishments which primarily served prepared coffee or other hot beverages. They differed from restaurants in that only light snacks were available, rather than meals. Coffeehouses largely served as centres where patrons could meet, talk, write, read, entertain one another, or pass the time, whether individually or in groups.</p>
+<p>Coffeehouses are thought to have started in the Ottoman Empire, which governed much of the eastern Mediterranean from its capital of Constantinople – present-day Istanbul. Various legends circulate about coffee being served in a public place in Istanbul in the late 1400s, but documentation is lacking. In 1530 the first coffeehouse in Damascus was opened, and not long after there were many coffeehouses in Cairo. The first two coffeehouses known to have existed in Constantinople were both established about 1555.</p>
+<p>In the 16th or 17th century, coffee appeared for the first time in western Europe, to be followed by coffeehouses, which quickly became popular. The first, recorded in 1645, was in Venice, due to its trade with the Ottoman Empire.</p>
+<p>England saw its first coffeehouse in 1650. The building, in Oxford, still exists as a trendy cocktail bar. The same city’s Queen’s Lane Coffee House, established in 1654, is also still in existence today. The first coffeehouse in London was opened in 1652, by Pasqua Rosée, the servant of a trader in Turkish goods named Daniel Edwards, who imported the coffee and assisted Rosée in setting up the establishment. Within 25 years, there were more than 3,000 coffeehouses in England. In 1672 Rosée established the first coffeehouse in Paris, and held a city-wide coffee monopoly until the Café Procope opened 14 years later. The Procope became a major meeting place of the philosophers of the French Enlightenment. America had its first coffeehouse in Boston, in 1676, and Austria’s was opened in Vienna in 1685.</p>
+<p>The banning of women from coffeehouses was not universal, but does appear to have been common in Europe. In Germany, women frequented them, but in England and France they were banned. In an engraving of a Parisian coffeehouse of around 1700, the gentlemen sit at long communal tables strewn with papers and writing implements. Coffeepots are ranged at an open fire, with a hanging cauldron of boiling water. The only woman present presides, separated in a canopied booth, from which she serves coffee in tall cups.</p>
+<p>By the 18th century, coffeehouses were entrenched in London’s cultural landscape, becoming meeting places where business could be carried out, news exchanged and government announcements read. By 1739 there were 551 of these establishments in London; each attracted a particular clientele divided by occupation or attitude, such as lawyers, booksellers and authors, or men of fashion.</p>
+<p>Jonathan’s Coffee House saw the listing of stock and commodity prices for the dealers who formed the majority of its patrons, and this activity later evolved into the Stock Exchange. Meanwhile, the use of salesrooms attached to other coffeehouses provided the start for the great auction houses of Sotheby’s and Christie’s. The Jerusalem was established by 1735, and its address was given in various London directories for a number of merchants active in import and export.</p>
+<p>Edward Lloyd’s coffeehouse, established in the late 17th century, was perhaps one of the best known in London. Before long, the majority of its clients were sailors and others using or working in shipping. Lloyd’s developed an agreement with the Post Office to pass on news of various ships directly to the customers of the coffeehouse, so that those involved would be the first to know of either disaster or success for their ventures. This eventually became the Lloyd’s List, first published in 1734. By the early 19th century, Lloyd’s was less of a coffeehouse and more of an insurance business.</p>
+<p>While some coffeehouses in the 17th and 18th centuries became the offices and meeting rooms of businessmen, others evolved into centres of debate and teaching, the venue for lectures – particularly on scientific subjects.</p>
+<p>Many lecturers put on spectacular shows explaining scientific principles and techniques to a non-specialist audience. They frequently used apparatus they had built themselves, which could then be bought or commissioned from them by members of the audience. A particularly popular demonstration used a planetarium to show the movement of the planets around the sun in our solar system.</p>
+<p>Coffeehouses were often called Penny Universities because of the cheap education they provided. For an entrance fee of one penny, visitors could read the newspapers, listen to lecturers and engage in discussion on any number of topics.</p>
+<p>Coffeehouses declined during the 19th century as other institutions replaced many of their original functions. Businesses now had their own offices, while a whole range of societies developed, catering for every scientific and intellectual interest.</p>
 </div>
-    <!-- PASSAGE 2 -->
+
 <div id="passage-text-2" class="reading-passage hidden">
-<h4>Adapting to the effects of climate change</h4>
-<p class="para"><strong>A</strong>&nbsp; All around the world, nations are already preparing for, and adapting to, climate change and its impacts. Even if we stopped all CO2 emissions tomorrow, we would continue to see the impact of the CO2 already released since industrial times, with scientists forecasting that global warming would continue for around 40 years. In the meantime, ice caps would continue to melt and sea levels rise. Some countries and regions will suffer more extreme impacts from these changes than others. It's in these places that innovation is thriving.</p>
-<p class="para"><strong>B</strong>&nbsp; In Miami Beach, Florida, USA, seawater isn't just breaching the island city's walls, it's seeping up through the ground, so the only way to save the city is to lift it up above sea level. Starting in the lowest and most vulnerable neighbourhoods, roads have been raised by as much as 61 centimetres. The elevation work was carried out as part of Miami Beach's ambitious but much-needed stormwater-management programme. In addition to the road adaptations, the city has set up new pumps that can remove up to 75,000 litres of water per minute. In the face of floods, climate-mitigation strategies have often been overlooked, says Yanira Pineda, a senior sustainability coordinator. She knows that they're essential and that the job is far from over. "We know that in 20, 30, 40 years, we'll need to go back in there and adjust to the changing environment," she says.</p>
-<p class="para"><strong>C</strong>&nbsp; Seawalls are a staple strategy for many coastal communities, but on the soft, muddy northern shores of Java, Indonesia, they frequently collapse, further exacerbating coastal erosion. There have been many attempts to restore the island's coastal mangroves: ecosystems of trees and shrubs that help defend coastal areas by trapping sediment in their net-like root systems, elevating the sea bed and dampening the energy of waves and tidal currents. But Susanna Tol of the not-for-profit organisation Wetlands International says that, while hugely popular, the majority of mangrove-planting projects fail. So, Wetlands International started out with a different approach, building semi-permeable dams, made from bamboo poles and brushwood, to mimic the role of mangrove roots and create favourable conditions for mangroves to grow back naturally. The programme has seen moderate success, mainly in areas with less subsidence. "Unfortunately, traditional infrastructure is often single-solution focused," says Tol. "For long-term success, it's critical that we transition towards multifunctional approaches that embed natural processes and that engage and benefit communities and local decision-makers."</p>
-<p class="para"><strong>D</strong>&nbsp; As the floodwaters rose in the rice fields of the Mekong Delta in September 2018, four small houses rose with them. Homes in this part of Vietnam are traditionally built on stilts but these ones had been built to float. The modifications were made by the Buoyant Foundation Project, a not-for-profit organisation that has been researching and retrofitting amphibious houses since 2006. "When I started this," explains founder Elizabeth English, "climate change was not on the tip of everybody's tongue, but this technology is becoming necessary in places that didn't previously need it." It's much cheaper than permanently elevating houses, English explains - about a third of what it would cost to completely replace a building's foundations. It also avoids the problem of taller houses being at greater risk from wind damage. Another plus comes from the fact that amphibious structures can be sensitively adapted to meet cultural needs and match the kind of houses that are already common in a community.</p>
-<p class="para"><strong>E</strong>&nbsp; Bangladesh is especially vulnerable to climate change. Most of the country is less than a metre above sea level and 80 per cent of its land lies on floodplains. "Almost 35 million people living on the coastal belt of Bangladesh are currently affected by soil and water salinity," says Raisa Chowdhury of the international development organisation ICCO Cooperation. Rather than fighting against it, one project is helping communities adapt to salt-affected soils. ICCO Cooperation has been working with 10,000 farmers in Bangladesh to start cultivating naturally salt-tolerant crops in the region. Certain varieties of carrot, potato, kohlrabi, cabbage and beetroot have been found to be better suited to salty soil than the rice and wheat that is typically grown there. Chowdhury says that the results are very visible, comparing a barren plot of land to the 'beautiful, lush green vegetable garden' sitting beside it, in which she and her team have been working with the farmers. Since the project began, farmers trained in saline agriculture have reported increases of two to three more harvests per year.</p>
-<p class="para"><strong>F</strong>&nbsp; Greg Spotts from Los Angeles (LA) in the USA is chief sustainability officer of the city's street services department. He leads the Cool Streets LA programme, a series of pilot projects, which include the planting of trees and the installation of a 'cool pavement' system, designed to help reach the city's goal of bringing down its average temperature by 1.5°C. "Urban cooling is literally a matter of life and death for our future in LA," says Spotts. Using a Geographic Information System data mapping tool, the programme identified streets with low tree canopy cover in three of the city's neighbourhoods and covered them with a light-grey, light-reflecting coating, which had already been shown to lower road surface temperature in Los Angeles by 6°C. Spotts says one of these streets, in the Winnetka neighbourhood of San Fernando Valley, can now be seen as a pale crescent, the only cool spot on an otherwise red thermal image, from the International Space Station.</p>
+<h4>Muscle Loss</h4>
+<p style="text-align:center;font-style:italic;">Researchers studying how muscles build up and break down believe they are close to creating a drug to stop the body destroying muscle when we stop using it</p>
+<p class="para"><strong>A</strong>&nbsp; For people confined to bed for long periods, for the elderly or for astronauts in microgravity, muscle wasting is a serious problem. Wasting, or ‘atrophy’, is a symptom not only of disuse and injury, but of many diseases, including cancer and AIDS. Once enough muscle has been lost, a vicious cycle sets in as exercise becomes increasingly difficult, which in turn results in disuse and further atrophy.</p>
+<p class="para"><strong>B</strong>&nbsp; Despite more than three decades of research into alternatives, the only way to stop such patients losing muscle is a long course of physiotherapy involving weight-bearing exercise. However, this is of little use to the weakest and sickest. The use of certain anabolic steroid drugs is being explored for some conditions. But these compounds have a huge range of consequences besides promoting muscle growth, some of them undesirable, and only appear to work well in conjunction with exercise.</p>
+<p class="para"><strong>C</strong>&nbsp; Alfred Goldberg, a cell biologist at Harvard University, began studying muscle atrophy in the late 1960s. What he discovered was that, rather than being a passive side-effect of disuse and disease, muscle wasting is an active process controlled by a complex genetic pathway. So, if someone found out how it was turned on, it ought to be possible to turn it off. Goldberg explains: ‘About five years ago our work showed that no matter what the trigger — disuse, metabolic disease or fasting — the same biochemical programme is responsible for muscle loss.’  This programme involves the ubiquitin-proteasome pathway (UPP), the disposal machinery used to break down unwanted proteins in cells. This breaks down the muscle filaments within cells, but does not change the number of muscle cells. Instead they become thinner and weaker.  Further studies showed that at least 90 genes are involved in atrophy; Goldberg decided to call them ‘atrogenes’. Although it is still unknown which of these genes actually trigger atrophy, it soon became clear that two of them are essential to the process. Atrogin1 and muRF1 were first described in 2001 and are the only two atrogenes active only during muscle atrophy.  Knock out either and muscle wasting all but stops.</p>
+<p class="para"><strong>D</strong>&nbsp; Meanwhile, pharmaceutical company Wyeth of Madison, New Jersey, has taken a different approach. The company recently began a trial in people with the hereditary muscular deterioration disease muscular dystrophy, of an antibody therapy designed to stimulate muscle growth rather than prevent atrophy. They are doing this because of the discovery of an unusual child in Germany, now called Superboy. At birth he had double the muscle mass of a normal baby and virtually no fat. By the age of five he could hold a weight of three kilograms in each hand with his arms stretched out. His doctor was impressed enough to call in Markus Schuelke, a paediatrician at Charité University in Berlin. Schuelke discovered that the boy had a mutation in both copies of the gene coding for the muscle growth inhibitor myostatin. The boy’s mother, a professional runner, turned out to have a mutation in one copy of the gene and reported a history of unusual strength in her extended family. The boy, however, is the first individual known not to have any myostatin whatsoever.</p>
+<p class="para"><strong>E</strong>&nbsp; Blocking myostatin in mice makes them twice as muscular as usual, but no-one knew whether a similar approach would work in humans. The discovery of the boy opened up that possibility and made it easier to get approval for a major drug trial to see if blocking myostatin with an antibody therapy developed by Wyeth will prevent further muscle loss in people with muscular dystrophy. This disease causes a different kind of muscle wasting — the muscle cells do not just shrink, they die. Myostatin is thought to keep muscle stem cells called satellite cells in check, and in its absence the satellite cells give rise to new muscle cells. Blocking myostatin will not solve the underlying causes of muscular dystrophy, but by boosting muscle growth it might help compensate for the lost tissue. However, it is possible that the antibody therapy might exhaust the supply of satellite cells, in which case it would provide only a temporary reprieve.</p>
+<p class="para"><strong>F</strong>&nbsp; There are still many gaps to be filled in, but those in the field agree that the question is no longer if we can develop anti-wasting treatments, but when. As researchers close in on this target, excitement is mounting about exactly what such treatments could achieve. Patients due to be confined to bed for more than a few days could be given the drug as soon as they begin bed rest to prevent muscle loss that would otherwise slow their recovery. And since loss of muscle mass is a major reason why we grow frail with age, an anti-wasting drug could keep older people on their feet and living independently for longer.</p>
+<p class="para"><strong>G</strong>&nbsp; The prospect of preventing atrophy is also of great interest to the National Aeronautics and Space Administration (NASA), particularly in view of its much talked-about mission to Mars. By the time astronauts reach the Red Planet they can expect to lose up to 25 per cent of their muscle mass and be too weak to walk, let alone put on a space suit and carry out repairs. That is why Goldberg’s work on potential anti-wasting drugs is funded by the Biomedical Research Institute set up by NASA.</p>
+<p class="para"><strong>H</strong>&nbsp; While there are valid medical applications for such drugs, they will inevitably be hugely tempting for athletes too, not to mention those who are well but just lazy. Although Goldberg is keen to point out that helping cheats and ‘couch potatoes’ is not the focus of his work, he admits it will undoubtedly happen sooner or later.</p>
 </div>
-    <!-- PASSAGE 3 -->
+
 <div id="passage-text-3" class="reading-passage hidden">
-<h4>A new role for livestock guard dogs</h4>
-<p><em>Livestock guard dogs, traditionally used to protect farm animals from predators, are now being used to protect the predators themselves</em></p>
-<p class="para"><strong>A</strong>&nbsp; For thousands of years, livestock guard dogs worked alongside shepherds to protect their sheep, goats and cattle from predators such as wolves and bears. But in the 19th and 20th centuries, when such predators were largely exterminated, most guard dogs lost their jobs. In recent years, however, as increased efforts have been made to protect wild animals, predators have become more widespread again. As a result, farmers once more need to protect their livestock, and guard dogs are enjoying an unexpected revival.</p>
-<p class="para"><strong>B</strong>&nbsp; Today there are around 50 breeds of guard dogs on duty in various parts of the world. These dogs are raised from an early age with the animals they will be watching and eventually these animals become the dog's family. The dogs will place themselves between the livestock and any threat, barking loudly. If necessary, they will chase away predators, but often their mere presence is sufficient. "Their initial training is to make them understand that livestock is going to be their life," says Dan Macon, a shepherd with three guard dogs. "A fluffy white puppy is fun to be around, but too much human affection makes it a great dog for guarding the front porch, rather than a great livestock guard dog."</p>
-<p class="para"><strong>C</strong>&nbsp; The evidence indicates that guard dogs are highly effective. For example, in Portugal, biologist Silvia Ribeiro has found that more than 90 per cent of the farmers participating in a programme to train and use guard dogs to protect their herds against attack from wolves rate the performance of the dogs as very good or excellent. In a study carried out in Australia by Linda van Bommel and Chris Johnson at the University of Tasmania, more than 65 per cent of herders reported that predation stopped completely after they got the dogs, and almost all the rest saw a decrease in attacks. "If they are managed and used properly, livestock guard dogs are the most efficient control method that we have in terms of the amount of livestock that they save from predation," says van Bommel.</p>
-<p class="para"><strong>D</strong>&nbsp; But today's guard dogs also have a new role - to help preserve the predators. It is hoped that reductions in livestock losses can make farmers more tolerant of predators and less likely to kill them. In Namibia, more than 90 per cent of cheetahs live outside protected areas, close to humans raising livestock. As a result, the cheetahs are often held responsible for animal losses, and large numbers have been killed by farmers. When guard dogs were introduced, more than 90 per cent of farmers reported a dramatic reduction in livestock losses, and said that as a result they were less likely to kill predators. Julie Young, at Utah State University in the US, believes this result applies widely. "There is common ground from the livestock perspective and from the conservation perspective," she says. "If ranchers don't have a dead cow, they will not make a call to apply for a permit to kill a wolf."</p>
-<p class="para"><strong>E</strong>&nbsp; Looking at all the published evidence, Bethany Smith at Nottingham Trent University in the UK found that up to 88 per cent of farmers said they no longer killed predators after using dogs - but warned that such self-reported results must be taken with a pinch of salt. What's more, it is possible that livestock guard dogs merely displace predators to unprotected neighbouring properties, where their fate isn't recorded. "In some regions, we work with almost every farmer, but in others only one or two have dogs," says Ribeiro. "If we are not working with everybody, we are transferring the wolf pressure to the neighbour's herd and he can use poison and kill an entire pack of wolves."</p>
-<p class="para"><strong>F</strong>&nbsp; Another concern is whether there may be unintended ecological effects of using guard dogs. Studies suggest that reducing deaths of one type of predator may have a negative impact on other species. The extent of this problem isn't known, but the consequences are clear in Namibia. Cheetahs aren't the only species that cause sheep and goat losses there: other predators also attack livestock. In 2015, researchers reported that in spite of the impact farmers obtaining guard dogs had on cheetahs, the number of jackals killed by dogs and people actually increased. Guard dogs have other ecological impacts too. They have been found to spread diseases to wild animals, including endangered Ethiopian wolves. They may also compete with other carnivores for food. And by creating a 'landscape of fear', their mere presence can influence the behaviour of prey animals.</p>
-<p class="para"><strong>G</strong>&nbsp; The evidence so far, however, indicates that these consequences aren't always negative. Guard dogs can deliver unexpected benefits by protecting vulnerable wildlife from predators. For example, their presence has been found to protect birds which build their nests on the ground in fields, where foxes would normally raid them. Indeed, Australian researchers are now using dogs to enhance biodiversity and create refuges for species threatened by predation. So if we can get this right, there may be a bright future for guard dogs in promoting harmonious coexistence between humans and wildlife.</p>
+<h4>The Controversy about the Origins of Money</h4>
+<p style="text-align:center;font-style:italic;">Did it really originate from bartering?</p>
+<p>The arguments put forward by Alfred Mitchell-Innes in a paper entitled <em>What is Money?</em>, published in the 1913 edition of <em>The Banking Law Journal</em>, have only relatively recently attracted the attention they deserve. In this paper, Mitchell-Innes, a British diplomat then living in the US, examined the history and usage of money. On both historical and logical grounds, he asserted that the modern science of political economy rested on a series of assumptions regarding money and credit that were false. One of the most important of these assumptions was the belief that in primitive societies, before the invention of money and a banking system, people relied on barter, exchanging goods and services instead of buying or selling them. This theory about the existence of a barter economy had been the commonly held view ever since it was promoted by the renowned Scottish economist Adam Smith in his 1776 work <em>The Wealth of Nations</em>.</p>
+<p>Adam Smith’s explanation appears in countless textbooks on economics, partly because it is a convenient story that seems to make sense to students. This has helped to transform the myth of the barter system into historical fact. It goes something like this. Long ago, before the invention of money, goods were simply traded for other goods. Without money, trade was only possible if there was a double coincidence of needs. If one person grows and sells potatoes and the other makes shoes, they will only engage in exchange if the one selling shoes needs potatoes and the one selling potatoes needs a new pair of shoes.</p>
+<p>The problem with this barter system is that, even if they each have a surplus of the goods they wish to sell, no trade will occur unless the potential buyer has something which the seller needs. For Smith, it seemed logical that people had to deal with this problem by using a specific commodity – perhaps gold or silver – to serve as money that could be used to purchase other goods and services. Economists refer to this monetary function as a ‘medium of exchange’. The need for money becomes even more apparent when dealing with perishable goods such as bread or meat. For example, a butcher may have more meat in his shop than he can consume. If he doesn’t find someone to buy his meat, his meat will spoil. For Smith and his followers, this illustrates the need for money as a means of storing wealth, as well as a medium of exchange. For example, if the butcher could exchange his excess meat for money, he could spend that money one month or one year later when he finally needed more shoes. Even more importantly, once a butcher can exchange his excess meat for money, he is encouraged to work harder, longer, and more efficiently so as to produce more and more excess meat that he can exchange for more money that will store the value of his excess production safely. The implication of this argument is that without money, it would be inefficient and even unwise to over-produce, since most over-production would simply go to waste. It has seemed unjustifiably logical to many economists that money is therefore conducive and even necessary to foster hard work, over-production, profits and a prosperous society.</p>
+<p>It was this traditional story that Mitchell-Innes challenged over one hundred years ago. He asserted that the barter theory that emerged from Smith contradicts both logic and historical fact. Smith’s theory simply does not describe what happens in the real world. For example, if you grew up in a small town in the US in the 1970s, you might remember that you could go to the grocery store, pick up groceries, and simply sign a slip of paper acknowledging your receipt of the groceries. The same could be done in Smith’s imagined scenario. If the shoe buyer was trustworthy, the shoe seller could simply create a record of the shoes purchased on credit by the shoe buyer, and of their value in some agreed unit of account. This is certainly not barter, and it is not a purchase using a medium of exchange. Instead it is the exchange of a commodity for a credit.</p>
+<p>Although Mitchell-Innes’s work received some favourable reviews at the time, most notably from John Maynard Keynes, the influential British economist, his ideas were neglected for almost 75 years until the 1990s. Since then, academic studies in economics and anthropology demonstrate that there has been a shift in thinking. Some economists now even claim that Smith’s idea was only ever a ‘crude model’ used to simplify the context of modern economic systems, not a real theory about past ones.  Despite all this, incomprehensibly, the myth continues into the 21st century, and still features in economics textbooks and the public’s consciousness.</p>
+<p>In his book <em>Debt, the first 5000 years</em>, anthropologist David Graeber asserts that where instances of barter have occurred, it wasn’t as part of a purely barter economy, and money didn’t emerge from it – rather, barter emerged from money. After the fall of the Roman Empire around fifteen hundred years ago, for example, Europeans used barter as a substitute for the Roman currency people had become used to. ‘In most of the cases we know about, [barter] takes place between people who are familiar with the use of money, but for one reason or another, don’t have a lot of it around,’ explains Graeber. He and other anthropologists provide strong arguments which state that many of the examples used by economists in the past to support the view that money originated from bartering were not based on any real evidence. Caroline Humphrey’s Cambridge University dissertation is regarded as the definitive anthropological work on barter. Her statement is as clear as it is emphatic. ‘No example of a barter economy, pure and simple, has ever been described, let alone the emergence from it of money; all available evidence suggests there has never been such a thing.’ Mitchell-Innes knew this over a century ago, yet the myth persists.</p>
 </div>
 
     </div><!-- /passage-panel -->
@@ -825,83 +1077,269 @@ body.dark .drag-item.selected { background:#1f3a5a; }
     <!-- QUESTIONS PANEL -->
     <div class="questions-panel" id="questions-panel">
 
-    <!-- QUESTIONS SET 1 -->
     <div id="questions-1" class="question-set">
-<div class="question" data-q-start="1" data-q-end="7">
-<div class="question-prompt">
-<p><strong>Questions 1–7</strong><br>Complete the notes below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
-</div>
-<div class="notes-box"><p style="text-align:center;font-weight:bold;font-size:15px;margin-bottom:8px;">The Life and Work of Georgia O’Keeffe</p><ul style="list-style:disc;padding-left:22px;line-height:2.6;"><li>studied art, then worked as a <input class="answer-input" id="q1" type="text" placeholder="1"/> in various places in the USA</li><li>created drawings using <input class="answer-input" id="q2" type="text" placeholder="2"/> which were exhibited in New York City</li><li>moved to New York and became famous for her paintings of the city’s <input class="answer-input" id="q3" type="text" placeholder="3"/></li><li>produced a series of innovative close-up paintings of <input class="answer-input" id="q4" type="text" placeholder="4"/></li><li>went to New Mexico and was initially inspired to paint the many <input class="answer-input" id="q5" type="text" placeholder="5"/> that could be found there</li><li>continued to paint various features that together formed the dramatic <input class="answer-input" id="q6" type="text" placeholder="6"/> of New Mexico for over forty years</li><li>travelled widely by plane in later years, and painted pictures of clouds and <input class="answer-input" id="q7" type="text" placeholder="7"/> seen from above.</li></ul></div>
-</div>
-<div class="question" data-q-start="8" data-q-end="13">
-<div class="question-prompt">
-<p><strong>Questions 8–13</strong><br>Do the following statements agree with the information given in Reading Passage 1?</p><p>Write <strong>TRUE</strong>, <strong>FALSE</strong> or <strong>NOT GIVEN</strong>.</p>
-</div>
-<div class="tf-question" data-q-start="8"><div class="tf-question-line"><span class="tf-question-number">8</span><span class="tf-question-text">Georgia O’Keeffe’s style was greatly influenced by the changing fashions in art over the seven decades of her career.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q8" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q8" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q8" value="NOT GIVEN"> NOT GIVEN</label></div></div>
-<div class="tf-question" data-q-start="9"><div class="tf-question-line"><span class="tf-question-number">9</span><span class="tf-question-text">When O’Keeffe finished high school, she had already made her mind up about the career that she wanted.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q9" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q9" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q9" value="NOT GIVEN"> NOT GIVEN</label></div></div>
-<div class="tf-question" data-q-start="10"><div class="tf-question-line"><span class="tf-question-number">10</span><span class="tf-question-text">Alfred Stieglitz first discovered O’Keeffe’s work when she sent some abstract drawings to his gallery in New York City.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q10" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q10" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q10" value="NOT GIVEN"> NOT GIVEN</label></div></div>
-<div class="tf-question" data-q-start="11"><div class="tf-question-line"><span class="tf-question-number">11</span><span class="tf-question-text">O’Keeffe was the subject of Stieglitz’s photographic work for many years.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q11" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q11" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q11" value="NOT GIVEN"> NOT GIVEN</label></div></div>
-<div class="tf-question" data-q-start="12"><div class="tf-question-line"><span class="tf-question-number">12</span><span class="tf-question-text">O’Keeffe’s paintings of the patio of her house in Abiquiu were among the artist’s favourite works.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q12" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q12" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q12" value="NOT GIVEN"> NOT GIVEN</label></div></div>
-<div class="tf-question" data-q-start="13"><div class="tf-question-line"><span class="tf-question-number">13</span><span class="tf-question-text">O’Keeffe produced a greater quantity of work during the 1950s to 1970s than at any other time in her life.</span></div><div class="tf-options"><label class="tf-option"><input type="radio" name="q13" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q13" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q13" value="NOT GIVEN"> NOT GIVEN</label></div></div>
-</div>
+
+                <div class="q-group" id="group-q1">
+                    <p class="q-group-header">Questions 1–6</p>
+                    <div class="q-instruction">
+                        <p>Choose <strong>TRUE</strong> if the statement agrees with the information given in the text, choose <strong>FALSE</strong> if the statement contradicts the information, or choose <strong>NOT GIVEN</strong> if there is no information on this.</p>
+                    </div>
+                    <div class="tf-question" id="item-q1">
+                        <div class="tf-question-line"><span class="tf-question-number">1</span><span class="tf-question-text">Most London coffeehouses served meals as well as hot drinks.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q1" value="TRUE"> TRUE</label>
+                            <label class="tf-option"><input type="radio" name="q1" value="FALSE"> FALSE</label>
+                            <label class="tf-option"><input type="radio" name="q1" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q2">
+                        <div class="tf-question-line"><span class="tf-question-number">2</span><span class="tf-question-text">The main function of London’s coffeehouses was social.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q2" value="TRUE"> TRUE</label>
+                            <label class="tf-option"><input type="radio" name="q2" value="FALSE"> FALSE</label>
+                            <label class="tf-option"><input type="radio" name="q2" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q3">
+                        <div class="tf-question-line"><span class="tf-question-number">3</span><span class="tf-question-text">There is uncertainty over the date when the world’s first coffeehouse was founded.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q3" value="TRUE"> TRUE</label>
+                            <label class="tf-option"><input type="radio" name="q3" value="FALSE"> FALSE</label>
+                            <label class="tf-option"><input type="radio" name="q3" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q4">
+                        <div class="tf-question-line"><span class="tf-question-number">4</span><span class="tf-question-text">The first coffeehouse in England opened in London.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q4" value="TRUE"> TRUE</label>
+                            <label class="tf-option"><input type="radio" name="q4" value="FALSE"> FALSE</label>
+                            <label class="tf-option"><input type="radio" name="q4" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q5">
+                        <div class="tf-question-line"><span class="tf-question-number">5</span><span class="tf-question-text">The building in London where Pasqua Rosée opened his coffeehouse still exists.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q5" value="TRUE"> TRUE</label>
+                            <label class="tf-option"><input type="radio" name="q5" value="FALSE"> FALSE</label>
+                            <label class="tf-option"><input type="radio" name="q5" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q6">
+                        <div class="tf-question-line"><span class="tf-question-number">6</span><span class="tf-question-text">Many people disagreed with the banning of women from coffeehouses in England and France.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q6" value="TRUE"> TRUE</label>
+                            <label class="tf-option"><input type="radio" name="q6" value="FALSE"> FALSE</label>
+                            <label class="tf-option"><input type="radio" name="q6" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="q-group" id="group-q7">
+                    <p class="q-group-header">Questions 7–9</p>
+                    <div class="q-instruction">
+                        <p>Complete the table below.</p>
+                        <p>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.</p>
+                    </div>
+                <table class="notes-table">
+                    <thead><tr><th>Coffeehouse</th><th>Main clientele</th><th>Later development</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Jonathan’s</strong></td><td>dealers</td><td>led to creation of the <input type="text" id="q7" class="answer-input" placeholder="7" style="width:140px;"></td></tr>
+                        <tr><td><strong>The Jerusalem</strong></td><td><input type="text" id="q8" class="answer-input" placeholder="8" style="width:140px;"> from trading companies</td><td></td></tr>
+                        <tr><td><strong>Edward Lloyd’s</strong></td><td>At first, men involved in the <input type="text" id="q9" class="answer-input" placeholder="9" style="width:140px;"> business</td><td>company providing insurance</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <div class="q-group" id="group-q10">
+                    <p class="q-group-header">Questions 10–13</p>
+                    <div class="q-instruction">
+                        <p>Complete the notes below.</p>
+                        <p>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.</p>
+                    </div>
+                <div class="notes-block">
+                    <p class="summary-title">Coffeehouses and education</p>
+                    <ul>
+                    <li>lectures generally about <input type="text" id="q10" class="answer-input" placeholder="10" style="width:150px;"> topics</li>
+                    <li>lecturers used own <input type="text" id="q11" class="answer-input" placeholder="11" style="width:150px;"> when speaking about a variety of subjects</li>
+                    <li>audiences shown how <input type="text" id="q12" class="answer-input" placeholder="12" style="width:150px;"> move</li>
+                    <li>coffeehouses known as <input type="text" id="q13" class="answer-input" placeholder="13" style="width:150px;"></li>
+                    </ul>
+                </div>
+                </div>
     </div><!-- /questions-1 -->
 
-    <!-- QUESTIONS SET 2 -->
     <div id="questions-2" class="question-set hidden">
-<div class="question" data-q-start="14" data-q-end="17">
-<div class="question-prompt">
-<p><strong>Questions 14–17</strong><br>Reading Passage 2 has six paragraphs, <strong>A–F</strong>.</p><p>Which paragraph contains the following information?</p>
-</div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">14</strong><span style="flex:1;font-size:14px;">how a type of plant functions as a natural protection for coastlines</span><select class="answer-input" id="q14" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">15</strong><span style="flex:1;font-size:14px;">a prediction about how long it could take to stop noticing the effects of climate change</span><select class="answer-input" id="q15" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">16</strong><span style="flex:1;font-size:14px;">a reference to the fact that a solution is particularly cost-effective</span><select class="answer-input" id="q16" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">17</strong><span style="flex:1;font-size:14px;">a mention of a technology used to locate areas most in need of intervention</span><select class="answer-input" id="q17" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div>
-</div>
-<div class="question" data-q-start="18" data-q-end="22">
-<div class="question-prompt">
-<p><strong>Questions 18–22</strong><br>Complete the sentences below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
-</div>
-<div class="notes-box"><p style="font-size:14px;line-height:2.6;">• The stormwater-management programme in Miami Beach has involved the installation of efficient <input class="answer-input" id="q18" type="text" placeholder="18"/>.</p><p style="font-size:14px;line-height:2.6;">• The construction of <input class="answer-input" id="q19" type="text" placeholder="19"/> was the first stage of a project to ensure the success of mangroves in Indonesia.</p><p style="font-size:14px;line-height:2.6;">• As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can <input class="answer-input" id="q20" type="text" placeholder="20"/>.</p><p style="font-size:14px;line-height:2.6;">• Rising sea levels in Bangladesh have made it necessary to introduce various <input class="answer-input" id="q21" type="text" placeholder="21"/> that are suitable for areas of high salt content.</p><p style="font-size:14px;line-height:2.6;">• A project in LA has increased the number of <input class="answer-input" id="q22" type="text" placeholder="22"/> on the city’s streets.</p></div>
-</div>
-<div class="question" data-q-start="23" data-q-end="26">
-<div class="question-prompt">
-<p><strong>Questions 23–26</strong><br>Look at the following statements and the list of people below.</p><p>Match each statement with the correct person, <strong>A–E</strong>.</p><p style="font-size:13px;color:#666;margin-top:6px;">A. Yanira Pineda &nbsp;&nbsp; B. Susanna Tol &nbsp;&nbsp; C. Elizabeth English &nbsp;&nbsp; D. Raisa Chowdhury &nbsp;&nbsp; E. Greg Spotts</p>
-</div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">23</strong><span style="flex:1;font-size:14px;">It is essential to adopt strategies which involve and help residents of the region.</span><select class="answer-input" id="q23" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">24</strong><span style="flex:1;font-size:14px;">Interventions which reduce heat are absolutely vital for our survival in this location.</span><select class="answer-input" id="q24" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">25</strong><span style="flex:1;font-size:14px;">More work will need to be done in future decades to deal with the impact of rising water levels.</span><select class="answer-input" id="q25" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">26</strong><span style="flex:1;font-size:14px;">The number of locations requiring action to adapt to flooding has grown in recent years.</span><select class="answer-input" id="q26" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-</div>
+
+                <div class="q-group" id="group-q14">
+                    <p class="q-group-header">Questions 14–19</p>
+                    <div class="q-instruction">
+                        <p>Reading Passage 2 has eight paragraphs, <strong>A–H</strong>.</p>
+                        <p>Which paragraph contains the following information?</p>
+                        <p>Write the correct letter, <strong>A–H</strong>.</p>
+                    </div>
+                <table class="matching-table">
+                    <thead>
+                        <tr><th class="statement"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr id="item-q14">
+                            <td class="statement"><strong>14</strong> &nbsp;how anti-muscle-wasting medication could improve the quality of life for the elderly</td>
+                            <td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q14" value="A" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q14" value="B" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q14" value="C" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q14" value="D" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q14" value="E" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q14" value="F" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q14" value="G" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q14" value="H" class="table-radio"></label></td>
+                        </tr>
+                        <tr id="item-q15">
+                            <td class="statement"><strong>15</strong> &nbsp;an explanation of the body’s internal system for reducing muscle strength</td>
+                            <td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q15" value="A" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q15" value="B" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q15" value="C" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q15" value="D" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q15" value="E" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q15" value="F" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q15" value="G" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q15" value="H" class="table-radio"></label></td>
+                        </tr>
+                        <tr id="item-q16">
+                            <td class="statement"><strong>16</strong> &nbsp;a reference to an existing treatment for wasted muscles which has unwelcome side-effects</td>
+                            <td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q16" value="A" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q16" value="B" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q16" value="C" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q16" value="D" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q16" value="E" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q16" value="F" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q16" value="G" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q16" value="H" class="table-radio"></label></td>
+                        </tr>
+                        <tr id="item-q17">
+                            <td class="statement"><strong>17</strong> &nbsp;an inappropriate use for anti-wasting drugs</td>
+                            <td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q17" value="A" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q17" value="B" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q17" value="C" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q17" value="D" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q17" value="E" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q17" value="F" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q17" value="G" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q17" value="H" class="table-radio"></label></td>
+                        </tr>
+                        <tr id="item-q18">
+                            <td class="statement"><strong>18</strong> &nbsp;a reference to difficulties that muscle wasting may cause in relation to a future project</td>
+                            <td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q18" value="A" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q18" value="B" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q18" value="C" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q18" value="D" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q18" value="E" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q18" value="F" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q18" value="G" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q18" value="H" class="table-radio"></label></td>
+                        </tr>
+                        <tr id="item-q19">
+                            <td class="statement"><strong>19</strong> &nbsp;a caution that a treatment may not have a lasting effect on muscle wasting</td>
+                            <td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q19" value="A" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q19" value="B" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q19" value="C" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q19" value="D" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q19" value="E" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q19" value="F" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q19" value="G" class="table-radio"></label></td><td><label style="display:block;width:100%;height:100%;cursor:pointer;"><input type="radio" name="q19" value="H" class="table-radio"></label></td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+                <div class="q-group" id="group-q20">
+                    <p class="q-group-header">Questions 20 and 21</p>
+                    <div class="q-instruction">
+                        <p>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</p>
+                        <p>Which <strong>TWO</strong> of the following statements are true of the muscle-wasting process?</p>
+                    </div>
+                <div class="multi-choice-option"><label><input type="checkbox" name="q20-21" value="A"> <span><strong>A</strong> &nbsp; Goldberg discovered that muscle wasting was caused by lack of exercise or starvation.</span></label></div>
+                <div class="multi-choice-option"><label><input type="checkbox" name="q20-21" value="B"> <span><strong>B</strong> &nbsp; An identical process causes muscle wasting in all cases.</span></label></div>
+                <div class="multi-choice-option"><label><input type="checkbox" name="q20-21" value="C"> <span><strong>C</strong> &nbsp; UPP reduces the overall quantity of muscle cells in the body.</span></label></div>
+                <div class="multi-choice-option"><label><input type="checkbox" name="q20-21" value="D"> <span><strong>D</strong> &nbsp; The term ‘atrogenes’ was first used in 2001 during a muscle-wasting study.</span></label></div>
+                <div class="multi-choice-option"><label><input type="checkbox" name="q20-21" value="E"> <span><strong>E</strong> &nbsp; If Atrogin1 or muRF1 is disabled, the process of muscle wasting comes to a virtual standstill.</span></label></div>
+                </div>
+                <div class="q-group" id="group-q22">
+                    <p class="q-group-header">Questions 22–26</p>
+                    <div class="q-instruction">
+                        <p>Complete the summary below.</p>
+                        <p>Choose <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> from the passage for each answer.</p>
+                    </div>
+                <div class="summary-box">
+                    <p class="summary-title">Superboy</p>
+                    <p>Initially, doctors observed that there was very little <input type="text" id="q22" class="answer-input" placeholder="22" style="width:150px;"> in the composition of the baby’s body. A few years later, the child showed he was able to lift two objects of up to <input type="text" id="q23" class="answer-input" placeholder="23" style="width:150px;"> each. On examination, his background appeared interesting in that one parent was a <input type="text" id="q24" class="answer-input" placeholder="24" style="width:150px;"> and there were relatives who demonstrated extraordinary <input type="text" id="q25" class="answer-input" placeholder="25" style="width:150px;">. Doctors put the child’s unusually well-developed muscles down to the fact that he completely lacked <input type="text" id="q26" class="answer-input" placeholder="26" style="width:150px;"> in his system, a phenomenon which they had not seen before. This finding enabled a pharmaceutical company to set up an important drug trial for muscular dystrophy sufferers.</p>
+                </div>
+                </div>
     </div><!-- /questions-2 -->
 
-    <!-- QUESTIONS SET 3 -->
     <div id="questions-3" class="question-set hidden">
-<div class="question" data-q-start="27" data-q-end="31">
-<div class="question-prompt">
-<p><strong>Questions 27–31</strong><br>Reading Passage 3 has seven paragraphs, <strong>A–G</strong>.</p><p>Which paragraph contains the following information?</p><p><em>NB You may use any letter more than once.</em></p>
-</div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">27</strong><span style="flex:1;font-size:14px;">An example of how one predator has been protected by the introduction of livestock guard dogs</span><select class="answer-input" id="q27" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">28</strong><span style="flex:1;font-size:14px;">An optimistic suggestion about the possible positive developments in the use of livestock guard dogs</span><select class="answer-input" id="q28" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">29</strong><span style="flex:1;font-size:14px;">A description of how the methods used by livestock guard dogs help to keep predators away</span><select class="answer-input" id="q29" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">30</strong><span style="flex:1;font-size:14px;">Claims by different academics that the use of livestock guard dogs is a successful way of protecting farmers’ herds</span><select class="answer-input" id="q30" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">31</strong><span style="flex:1;font-size:14px;">A reference to how livestock guard dogs gain their skills</span><select class="answer-input" id="q31" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
-</div>
-<div class="question" data-q-start="32" data-q-end="36">
-<div class="question-prompt">
-<p><strong>Questions 32–36</strong><br>Look at the following statements and the list of people below.</p><p>Match each statement with the correct person, <strong>A–E</strong>.</p><p style="font-size:13px;color:#666;margin-top:6px;">A. Dan Macon &nbsp;&nbsp; B. Silvia Ribeiro &nbsp;&nbsp; C. Linda van Bommel &nbsp;&nbsp; D. Julie Young &nbsp;&nbsp; E. Bethany Smith</p>
-</div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">32</strong><span style="flex:1;font-size:14px;">The use of guard dogs may save the lives of both livestock and wild animals.</span><select class="answer-input" id="q32" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">33</strong><span style="flex:1;font-size:14px;">Claims of a change in behaviour from those using livestock guard dogs may not be totally accurate.</span><select class="answer-input" id="q33" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">34</strong><span style="flex:1;font-size:14px;">There may be negative results if the use of livestock guard dogs is not sufficiently widespread.</span><select class="answer-input" id="q34" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">35</strong><span style="flex:1;font-size:14px;">Livestock guard dogs are the best way of protecting farm animals, as long as the dogs are appropriately handled.</span><select class="answer-input" id="q35" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f9fafb;border:1.5px solid #e8ecf0;border-radius:8px;margin-bottom:10px;"><strong style="min-width:24px;">36</strong><span style="flex:1;font-size:14px;">Teaching a livestock guard dog how to do its work needs a different focus from teaching a house guard dog.</span><select class="answer-input" id="q36" style="padding:6px 10px;border:1.5px solid #ddd;border-radius:6px;font-size:14px;min-width:70px;"><option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
-</div>
-<div class="question" data-q-start="37" data-q-end="40">
-<div class="question-prompt">
-<p><strong>Questions 37–40</strong><br>Complete the summary below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
-</div>
-<div class="notes-box"><p style="text-align:center;font-weight:bold;font-size:15px;margin-bottom:10px;">Unintended Ecological Effects of Using Guard Dogs</p><p style="font-size:14px;line-height:2.8;">In Namibia, livestock guard dogs have been used to protect domestic animals from attacks by cheetahs.</p><p style="font-size:14px;line-height:2.8;">This has led to a rise in the deaths of other predators, particularly <input class="answer-input" id="q37" type="text" placeholder="37"/>. In addition, it has been suggested that the dogs could have <input class="answer-input" id="q38" type="text" placeholder="38"/> which may affect other species, and that they may reduce the amount of <input class="answer-input" id="q39" type="text" placeholder="39"/> available to certain wild animals.</p><p style="font-size:14px;line-height:2.8;">On the other hand, these dogs may help birds by protecting their nests. These might otherwise be threatened by predators such as <input class="answer-input" id="q40" type="text" placeholder="40"/>.</p></div>
-</div>
+
+                <div class="q-group" id="group-q27">
+                    <p class="q-group-header">Questions 27–30</p>
+                    <div class="q-instruction">
+                        <p>Choose the correct letter, <strong>A, B, C or D</strong>.</p>
+                    </div>
+                    <div class="q-item mcq-item" id="item-q27">
+                        <p style="margin-bottom:10px;"><strong>27</strong> &nbsp; What do we learn about the arguments which Mitchell-Innes put forward in 1913?</p>
+                        <div class="multi-choice-option"><label><input type="radio" name="q27" value="A"> <span>A &nbsp; They provoked some controversy among political economists.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q27" value="B"> <span>B &nbsp; They contradicted the established view of the time.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q27" value="C"> <span>C &nbsp; They were seen to be based on potentially flawed logic.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q27" value="D"> <span>D &nbsp; They were initially misunderstood by many of his contemporaries.</span></label></div>
+                    </div>
+                    <div class="q-item mcq-item" id="item-q28">
+                        <p style="margin-bottom:10px;"><strong>28</strong> &nbsp; The writer uses the example of small town life in the 1970s in order to</p>
+                        <div class="multi-choice-option"><label><input type="radio" name="q28" value="A"> <span>A &nbsp; illustrate how Smith’s ideas were more relevant in the past.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q28" value="B"> <span>B &nbsp; demonstrate why Smith’s hypothetical example is incorrect.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q28" value="C"> <span>C &nbsp; explain how a bartering system works in reality.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q28" value="D"> <span>D &nbsp; emphasise the importance of trust when trading.</span></label></div>
+                    </div>
+                    <div class="q-item mcq-item" id="item-q29">
+                        <p style="margin-bottom:10px;"><strong>29</strong> &nbsp; What opinion is the writer expressing in the fifth paragraph?</p>
+                        <div class="multi-choice-option"><label><input type="radio" name="q29" value="A"> <span>A &nbsp; John Maynard Keynes should have given more support to Mitchell-Innes.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q29" value="B"> <span>B &nbsp; Economists misunderstood Mitchell-Innes’s point of view.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q29" value="C"> <span>C &nbsp; Smith’s barter theory should not be treated as fact in textbooks.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q29" value="D"> <span>D &nbsp; Smith never meant his examples about bartering to be considered historically accurate.</span></label></div>
+                    </div>
+                    <div class="q-item mcq-item" id="item-q30">
+                        <p style="margin-bottom:10px;"><strong>30</strong> &nbsp; What is the main point made in the final paragraph?</p>
+                        <div class="multi-choice-option"><label><input type="radio" name="q30" value="A"> <span>A &nbsp; More anthropological research into Mitchell-Innes’s views on bartering is required.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q30" value="B"> <span>B &nbsp; The barter economy theory still generates a great deal of debate amongst anthropologists.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q30" value="C"> <span>C &nbsp; Anthropological studies have failed to support Mitchell-Innes’s opinion about bartering.</span></label></div>
+                        <div class="multi-choice-option"><label><input type="radio" name="q30" value="D"> <span>D &nbsp; Anthropologists now reject claims concerning the existence of barter economies.</span></label></div>
+                    </div>
+                </div>
+                <div class="q-group" id="group-q31">
+                    <p class="q-group-header">Questions 31–34</p>
+                    <div class="q-instruction">
+                        <p>Complete the summary using the list of words, <strong>A–I</strong>, below.</p>
+                        <p>Write the correct letter, <strong>A–I</strong>, in boxes 31–34.</p>
+                    </div>
+                <div class="summary-box">
+                    <p class="summary-title">Adam Smith’s theory of the origins of money</p>
+                    <p>Adam Smith argued that bartering led to the invention of money because trade was not possible unless there was a mutual <input type="text" id="q31" class="answer-input" placeholder="31" style="width:70px;"> for products which people wished to exchange. According to Smith, a <input type="text" id="q32" class="answer-input" placeholder="32" style="width:70px;"> that could be used as money was eventually adopted, so that people would not be dependent on a bartering system. This was especially useful for a person who produced a <input type="text" id="q33" class="answer-input" placeholder="33" style="width:70px;"> of goods which had to be consumed quickly. Money then developed from just being a way of exchanging goods to also being a way of making sure that accumulated <input type="text" id="q34" class="answer-input" placeholder="34" style="width:70px;"> could be protected.</p>
+                </div>
+                <table class="match-list-table">
+                    <tbody>
+                        <tr><td>A</td><td>need</td><td>B</td><td>wealth</td><td>C</td><td>shortage</td></tr>
+                        <tr><td>D</td><td>supply</td><td>E</td><td>surplus</td><td>F</td><td>commodity</td></tr>
+                        <tr><td>G</td><td>service</td><td>H</td><td>trade</td><td>I</td><td>value</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <div class="q-group" id="group-q35">
+                    <p class="q-group-header">Questions 35–40</p>
+                    <div class="q-instruction">
+                        <p>Choose <strong>YES</strong> if the statement agrees with the claims of the writer, choose <strong>NO</strong> if the statement contradicts the claims of the writer, or choose <strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this.</p>
+                    </div>
+                    <div class="tf-question" id="item-q35">
+                        <div class="tf-question-line"><span class="tf-question-number">35</span><span class="tf-question-text">People should have taken the views put forward by Mitchell-Innes in the 1913 journal more seriously.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q35" value="YES"> YES</label>
+                            <label class="tf-option"><input type="radio" name="q35" value="NO"> NO</label>
+                            <label class="tf-option"><input type="radio" name="q35" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q36">
+                        <div class="tf-question-line"><span class="tf-question-number">36</span><span class="tf-question-text">Before the invention of money it was much more difficult for people to set a value for their goods.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q36" value="YES"> YES</label>
+                            <label class="tf-option"><input type="radio" name="q36" value="NO"> NO</label>
+                            <label class="tf-option"><input type="radio" name="q36" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q37">
+                        <div class="tf-question-line"><span class="tf-question-number">37</span><span class="tf-question-text">It is hard to understand why people in the 21st century continue to believe in Smith’s views on bartering.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q37" value="YES"> YES</label>
+                            <label class="tf-option"><input type="radio" name="q37" value="NO"> NO</label>
+                            <label class="tf-option"><input type="radio" name="q37" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q38">
+                        <div class="tf-question-line"><span class="tf-question-number">38</span><span class="tf-question-text">The bartering economy which emerged after the fall of the Roman Empire was more successful than previous bartering systems.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q38" value="YES"> YES</label>
+                            <label class="tf-option"><input type="radio" name="q38" value="NO"> NO</label>
+                            <label class="tf-option"><input type="radio" name="q38" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q39">
+                        <div class="tf-question-line"><span class="tf-question-number">39</span><span class="tf-question-text">Some of the claims made by anthropologists about bartering are easy to dismiss.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q39" value="YES"> YES</label>
+                            <label class="tf-option"><input type="radio" name="q39" value="NO"> NO</label>
+                            <label class="tf-option"><input type="radio" name="q39" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                    <div class="tf-question" id="item-q40">
+                        <div class="tf-question-line"><span class="tf-question-number">40</span><span class="tf-question-text">Caroline Humphrey’s claims about bartering oppose those of David Graeber.</span></div>
+                        <div class="tf-options">
+                            <label class="tf-option"><input type="radio" name="q40" value="YES"> YES</label>
+                            <label class="tf-option"><input type="radio" name="q40" value="NO"> NO</label>
+                            <label class="tf-option"><input type="radio" name="q40" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                    </div>
+                </div>
     </div><!-- /questions-3 -->
 
     </div><!-- /questions-panel -->
@@ -971,14 +1409,46 @@ let testCompleted = false;
 let draggedItem = null;
 
 const correctAnswers = {
-  '1':['teacher'],'2':['charcoal'],'3':['skyscrapers'],'4':['flowers'],'5':['bones'],'6':['landscape'],'7':['rivers'],
-  '8':'FALSE','9':'TRUE','10':'FALSE','11':'TRUE','12':'NOT GIVEN','13':'NOT GIVEN',
-  '14':'C','15':'A','16':'D','17':'F',
-  '18':['pumps'],'19':['dams'],'20':['float'],'21':['crops'],'22':['trees'],
-  '23':'B','24':'E','25':'A','26':'C',
-  '27':'D','28':'G','29':'B','30':'C','31':'B',
-  '32':'D','33':'E','34':'B','35':'C','36':'A',
-  '37':['jackals'],'38':['diseases'],'39':['food'],'40':['foxes']
+  '1':'FALSE',
+  '2':'TRUE',
+  '3':'TRUE',
+  '4':'FALSE',
+  '5':'NOT GIVEN',
+  '6':'NOT GIVEN',
+  '7':['Stock Exchange'],
+  '8':['merchants'],
+  '9':['shipping'],
+  '10':['scientific'],
+  '11':['apparatus'],
+  '12':['planets', 'the planets'],
+  '13':['Penny Universities'],
+  '14':'F',
+  '15':'C',
+  '16':'B',
+  '17':'H',
+  '18':'G',
+  '19':'E',
+  '20':['B', 'E'],
+  '21':['B', 'E'],
+  '22':['fat'],
+  '23':['three kilograms', '3 kilograms', '3kg', '3 kg', 'three kilos', '3 kilos'],
+  '24':['professional runner', 'runner'],
+  '25':['strength'],
+  '26':['myostatin'],
+  '27':'B',
+  '28':'B',
+  '29':'C',
+  '30':'D',
+  '31':['A'],
+  '32':['F'],
+  '33':['E'],
+  '34':['B'],
+  '35':'YES',
+  '36':'NOT GIVEN',
+  '37':'YES',
+  '38':'NOT GIVEN',
+  '39':'NO',
+  '40':'NO'
 };
 
 // ---- LOGIN ----
@@ -1059,7 +1529,7 @@ function switchToPart(n) {
   document.querySelectorAll('.reading-passage,.question-set,.part-header').forEach(el => el.classList.add('hidden'));
   document.getElementById('passage-text-' + n).classList.remove('hidden');
   document.getElementById('questions-' + n).classList.remove('hidden');
-  const headers = { 1:'<strong>Part 1</strong> — Read the text and answer questions 1–13. (Georgia O’Keeffe)', 2:'<strong>Part 2</strong> — Read the text and answer questions 14–26. (Adapting to the effects of climate change)', 3:'<strong>Part 3</strong> — Read the text and answer questions 27–40. (A new role for livestock guard dogs)' };
+  const headers = { 1:'<strong>Part 1</strong> — Read the text and answer questions 1–13. (The History of London’s Coffeehouses)', 2:'<strong>Part 2</strong> — Read the text and answer questions 14–26. (Muscle Loss)', 3:'<strong>Part 3</strong> — Read the text and answer questions 27–40. (The Controversy about the Origins of Money)' };
   document.getElementById('part-header-bar').innerHTML = headers[n];
   document.querySelectorAll('.footer__questionWrapper___1tZ46').forEach((w, i) => w.classList.toggle('selected', i + 1 === n));
   const firstQ = {1:1, 2:14, 3:27}[n];
@@ -1079,12 +1549,13 @@ function goToQuestion(qNum) {
   // Find and scroll to element
   let el = document.getElementById('q' + qNum)
     || document.querySelector('input[name="q' + qNum + '"]')
+    || ((qNum === 20 || qNum === 21) ? document.querySelector('input[name="q20-21"]') : null)
     || document.querySelector('.tf-question[data-q-start="' + qNum + '"]')
     || document.querySelector('.drop-zone[data-q-start="' + qNum + '"]')
     || document.querySelector('.summary-drop-zone[data-q-start="' + qNum + '"]');
 
   if (el) {
-    const block = el.closest('.question, .tf-question, .matching-question-item') || el.parentElement;
+    const block = el.closest('.question, .tf-question, .matching-question-item, .q-item, tr') || el.parentElement;
     if (block) {
       block.scrollIntoView({ behavior:'smooth', block:'center' });
       block.classList.add('flash');
@@ -1106,10 +1577,10 @@ function isAnswered(q) {
   const txt = document.getElementById('q' + q);
   if (txt && txt.value && txt.value.trim() !== '') return true;
   if (document.querySelector('input[name="q' + q + '"]:checked')) return true;
-  const cbMap = {};
+  const cbMap = {20:'q20-21',21:'q20-21'};
   if (cbMap[q]) {
     const checked = document.querySelectorAll('input[name="' + cbMap[q] + '"]:checked').length;
-    if (checked >= 2) return true;
+    if (checked >= (q === 20 ? 1 : 2)) return true;
   }
   const dz = document.querySelector('.drop-zone[data-q-start="' + q + '"]');
   if (dz && dz.querySelector('.drag-item')) return true;
@@ -1140,7 +1611,7 @@ function setupInputListeners() {
 }
 
 function setupCheckboxLimits() {
-  [].forEach(name => {
+  ['q20-21'].forEach(name => {
     document.querySelectorAll('input[name="' + name + '"]').forEach(cb => {
       cb.addEventListener('click', function() {
         const checked = document.querySelectorAll('input[name="' + name + '"]:checked');
@@ -1269,10 +1740,10 @@ function getUserAnswer(q) {
   if (txt && (txt.tagName === 'INPUT' || txt.tagName === 'SELECT')) return txt.value.trim();
   const radio = document.querySelector('input[name="q' + q + '"]:checked');
   if (radio) return radio.value;
-  const cbMap = {};
+  const cbMap = {20:'q20-21',21:'q20-21'};
   if (cbMap[q]) {
     const vals = Array.from(document.querySelectorAll('input[name="' + cbMap[q] + '"]:checked')).map(c => c.value).sort();
-    const idx = (q === 23 || q === 25) ? 0 : 1;
+    const idx = q === 20 ? 0 : 1;
     return vals[idx] || '';
   }
   const dz = document.querySelector('.drop-zone[data-q-start="' + q + '"]');
